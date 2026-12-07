@@ -458,10 +458,10 @@ def get_data(filters):
                 SUM(IFNULL(qty.tara_330, 0)) AS tara_330,
                 SUM(IFNULL(qty.tara_600, 0)) AS tara_600,
                 SUM(IFNULL(qty.total_qty, 0)) AS sale_qty,
-                SUM(CASE WHEN si.status IN ('Unpaid','Paid', 'Overdue','Partly Paid') THEN IFNULL(si.rounded_total, si.grand_total) ELSE 0 END) AS total_sale,
+                SUM(CASE WHEN si.status IN ('Unpaid','Paid', 'Overdue','Partly Paid') THEN IF(IFNULL(si.rounded_total, 0) = 0, si.grand_total, si.rounded_total) ELSE 0 END) AS total_sale,
                 0 AS average_rate,
                 SUM(IFNULL(cash.total_cash, 0)) AS cash_sale,
-                SUM(CASE WHEN si.status IN ('Unpaid', 'Overdue','Partly Paid') THEN IFNULL(si.outstanding_amount) ELSE 0 END) AS credit_sale,
+                SUM(CASE WHEN si.status IN ('Unpaid', 'Overdue','Partly Paid') THEN IFNULL(si.outstanding_amount, 0) ELSE 0 END) AS credit_sale,
                 0 AS online_transfer,
                 0 AS cash_collection
             FROM `tabSales Invoice` si
